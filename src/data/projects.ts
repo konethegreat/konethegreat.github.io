@@ -65,7 +65,7 @@ export const projects: Project[] = [
     pitch:
       "One Rust binary that is both a desktop app and the MCP hub the agents call: a shared bus, one memory, one run timeline, and a merge gate that refuses to close a mission whose checks have not passed.",
     highlights: [
-      "The Tauri window and the agentos-hub MCP server (13 tools over JSON-RPC 2.0) are the same program, so the queue the agents use is the queue the window shows.",
+      "The Tauri window and the agentos-hub MCP server (19 tools over JSON-RPC 2.0) are the same program, so the queue the agents use is the queue the window shows.",
       "Missions run in isolated git worktrees with a run timeline that records every bus line, tool call, review and done status, each with its source store.",
       "The Brain view reads the Obsidian vault: typed notes, link counts and recall ranked by keyword match, recency and how much the vault points at a note.",
       "An agent registry with start commands, cost models, quota headroom and the missions each agent has actually approved or failed.",
@@ -78,12 +78,11 @@ export const projects: Project[] = [
       { label: "Architecture docs", href: `${GH}/agentos-studio/blob/main/docs/ARCHITECTURE.md`, kind: "docs" },
     ],
     metrics: [
-      { label: "hub tools", value: "13" },
+      { label: "hub tools", value: "19" },
       { label: "agents", value: "4" },
-      { label: "Rust tests", value: "436" },
     ],
     note:
-      "Version 1.0.0, released 11 November 2026, MIT licensed. Download it from the download site or GitHub Releases for Windows, macOS and Linux. The installers are unsigned, so the operating system asks once before the first run. The full Rust suite passed 436 tests with 0 failures and 62 ignored on 11 November 2026.",
+      "Version 2.8.0, released 30 November 2026, MIT licensed. Download it from the download site or GitHub Releases for Windows (NSIS and MSI), macOS (Apple Silicon and Intel DMG) and Linux (AppImage, deb and rpm). The installers are unsigned, so the operating system asks once before the first run.",
     tags: ["AI", "Agents", "Orchestration", "Rust", "Local-first", "MCP"],
   },
   {
