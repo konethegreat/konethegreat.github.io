@@ -610,10 +610,10 @@ export const caseStudies: CaseStudy[] = [
       {
         kind: "facts",
         facts: [
-          { label: "Version", value: "1.0.0" },
-          { label: "Hub tools", value: "13" },
+          { label: "Version", value: "2.8.0" },
+          { label: "Release date", value: "30 November 2026" },
+          { label: "Hub tools", value: "19" },
           { label: "Agents", value: "4" },
-          { label: "Rust tests", value: "436" },
         ],
       },
       {
@@ -628,7 +628,7 @@ export const caseStudies: CaseStudy[] = [
         kind: "list",
         heading: "What is built",
         items: [
-          "One Rust binary that serves the Tauri desktop window and the agentos-hub MCP server with 13 tools over JSON-RPC 2.0.",
+          "One Rust binary that serves the Tauri desktop window and the agentos-hub MCP server with 19 tools over JSON-RPC 2.0.",
           "Missions with an isolated git worktree and a run timeline that records every bus line, tool call, review and done status.",
           "A Brain view over the Obsidian vault with typed notes, link counts and recall ranked by match, recency and link in-degree.",
           "An agent registry with start commands, cost models, quota headroom and measured mission outcomes.",
@@ -639,8 +639,7 @@ export const caseStudies: CaseStudy[] = [
         kind: "prose",
         heading: "What is real",
         body: [
-          "Version 1.0.0 is public and MIT licensed, with installers for Windows, macOS and Linux on the download site (https://agentos-studio-website.erictshivhinda.workers.dev) and GitHub Releases. The installers are unsigned, so the operating system asks once before the first run.",
-          "The full Rust suite passed 436 tests with 0 failures and 62 ignored on 11 November 2026.",
+          "Version 2.8.0 is public and MIT licensed, released on 30 November 2026, with installers for Windows (NSIS and MSI), macOS (Apple Silicon and Intel DMG) and Linux (AppImage, deb and rpm) on the download site (https://agentos-studio-website.erictshivhinda.workers.dev) and GitHub Releases. The installers are unsigned, so the operating system asks once before the first run.",
         ],
       },
     ],
