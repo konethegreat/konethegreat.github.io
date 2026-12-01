@@ -21,4 +21,13 @@ describe("work page data", () => {
     const studySlugs = new Set(caseStudyProjects.map((project) => project.slug))
     expect(archiveOnlyProjects.some((project) => studySlugs.has(project.slug))).toBe(false)
   })
+
+  it("includes animation-and-game-studio in the /work archive with verified links", () => {
+    const studio = archiveOnlyProjects.find((project) => project.slug === "animation-and-game-studio")
+    expect(studio).toBeDefined()
+    expect(studio?.access).toBe("live")
+    expect(studio?.status.label).toBe("Live")
+    expect(studio?.links.some((link) => link.kind === "live" && link.href === "https://konethegreat.github.io/animation-and-game-studio/")).toBe(true)
+    expect(studio?.links.some((link) => link.kind === "code" && link.href === "https://github.com/konethegreat/animation-and-game-studio")).toBe(true)
+  })
 })
