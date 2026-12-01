@@ -36,13 +36,13 @@ export const projects: Project[] = [
     pitch:
       "Sovereign operational-intelligence platform that models evidence, investigations and missions as a governed ontology, designed so no prompt ever leaves South Africa.",
     highlights: [
-      "A Java core, a Python “Mind” service (extraction, planner, JSON-schema contracts) with optional local Ollama reasoner and challenger models, and a Next.js cockpit.",
+      "A Java/PostgreSQL core, a Python intelligence service (“Mind”) with optional local Ollama reasoner and challenger models, and a TypeScript cockpit.",
       "Model proposals must quote exact evidence and pass analyst review before publication.",
       "A locally verifiable audit chain, evidence-linked plans, idempotent and concurrency-checked commands, 12 ADRs and POPIA s71 human-decision controls.",
       "Untrusted content is fenced as data: the planner wraps it in untrusted_content boundary tags and sends the model no tools, and a test asserts both.",
       "An INSTRUCTIONS.md compliance contract that binds humans and AI agents; 43-phase roadmap; built with Claude and OpenAI Codex agents.",
     ],
-    stack: ["Java", "Python", "TypeScript", "Next.js", "PostgreSQL", "Ollama"],
+    stack: ["Java", "Python", "TypeScript", "PostgreSQL", "Ollama"],
     links: [{ label: "Source on GitHub", href: `${GH}/Vigil`, kind: "code" }],
     metrics: [
       { label: "ADRs", value: "12" },
@@ -102,9 +102,9 @@ export const projects: Project[] = [
       "Job Hunter: Claude grounded web search returns real vacancies with source URLs, backed by 12 SA job-board scrapers and AI link validation and repair.",
       "Document Tailor: an ATS-optimised CV and a 300 - 400 word cover letter per role in SA English, rendered to PDF.",
       "Apply Copilot: a per-page AI planner, vision fallback, three-pass smart-fill and a learn-as-you-go answer bank. It never auto-submits, never solves CAPTCHAs and scans pages for prompt injection.",
-      "Evolving candidate memory with “Dreaming” curation, scheduled Routines, opt-in Anthropic computer-use form filling, parallel sub-agents, a referral pipeline and cost controls (usage ledger, daily budget guard).",
+      "Hosted web app (alpha) on Cloudflare Pages with browser-local IndexedDB storage, on-device Tesseract.js CV OCR, an interactive demo, an optional Chromium Apply Assistant extension, candidate memory, optional computer-use form filling and daily AI budget controls.",
     ],
-    stack: ["Electron", "React", "Express", "Playwright", "Claude", "Gemini", "OpenRouter"],
+    stack: ["Electron", "React", "Express", "Playwright", "Claude", "Tesseract.js", "Cloudflare Pages"],
     links: [
       { label: "Open live site", href: "https://sajas.pages.dev/", kind: "live" },
       { label: "Source on GitHub", href: `${GH}/scratch`, kind: "code" },
@@ -112,9 +112,8 @@ export const projects: Project[] = [
     metrics: [
       { label: "AI agents", value: "3" },
       { label: "SA job boards", value: "12" },
-      { label: "server tests", value: "65" },
     ],
-    note: "The public repository is a clean source snapshot; the original private history is kept separately. Verified with 65 server tests and a synthetic walkthrough. No live job application or paid AI call was made in testing.",
+    note: "The public repository is a clean source snapshot; the original private history is kept separately. Verified with unit-test suites (core, server and eval checks), a dry-run eval pass and a repeatable synthetic walkthrough. No live job application or paid AI call was performed.",
     tags: ["AI", "Agents", "Desktop", "Automation", "Playwright"],
   },
   {
@@ -218,7 +217,7 @@ export const projects: Project[] = [
       "An autonomy ladder from Observe to Autonomous-to-pre-bill (L0 to L4) where trust is earned per decision type from sampled precision and demotion is automatic. Some actions, such as moving trust money or sending a fee note, are never autonomous.",
       "An MCP-host agent runtime and a bring-your-own-keys vault specified in ADRs: each firm carries its own model cost, and captured emails and documents are treated as data, never as instructions.",
       "Twelve ADRs, eight research notes, a threat model and contract-first OpenAPI, event and MCP schemas, with accuracy gates planned before any autonomy is built.",
-      "A working skeleton: the gateway and identity services in Rust, shared auth, database and billing-unit crates, a Python redaction worker and a TypeScript SDK stub, with five GitHub Actions workflows including CodeQL, dependency review and a supply-chain scorecard.",
+      "Built in Compose: gateway, identity, vault, capture-hub (idempotent activity events, /capture and /privacy) and matters (clients, matters, aliases, rate cards and CSV import), plus mcp-host, timelex-segmentation, timelex-attribution, a Python redaction and retrieval worker and a TypeScript SDK stub.",
     ],
     stack: ["Rust", "Python", "TypeScript", "PostgreSQL", "MCP", "Claude"],
     links: [{ label: "Source on GitHub", href: `${GH}/timelex`, kind: "code" }],
@@ -227,7 +226,7 @@ export const projects: Project[] = [
       { label: "research notes", value: "8" },
       { label: "Rust test functions", value: "171" },
     ],
-    note: "Pre-alpha and design-first, Apache-2.0. Only the gateway and identity services and their supporting libraries are built; capture, attribution, narration, the ledger, billing and trust accounting are specified, not implemented. The autonomy thresholds are proposals still to be calibrated on a gold set. The test count is Rust test functions counted from the source. Not legal, tax or accounting advice.",
+    note: "Pre-alpha and design-first, Apache-2.0. Gateway, identity, vault, capture-hub and matters run in Compose while mcp-host and attribution are built as libraries measured against a synthetic gold set; attribution has no HTTP routes, persistence or review queue yet, matters has no gateway route yet, and no ledger, narrative, billing or trust-accounting code exists. The test count is Rust test functions counted from the source. Not legal, tax or accounting advice.", 
     tags: ["AI", "Agents", "MCP", "Legal", "Autonomy", "Rust"],
   },
   {
