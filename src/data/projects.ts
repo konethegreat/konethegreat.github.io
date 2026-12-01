@@ -154,16 +154,16 @@ export const projects: Project[] = [
     home: "konethegreat",
     role: "Solo build",
     access: "live",
-    status: { label: "Live", tone: "live" },
+    status: { label: "Live · pre-alpha", tone: "live" },
     featured: true,
     pitch:
       "A free, open, community-grown memory of South African culture: plants, practices and languages, with community-controlled consent and a mission-native AI.",
     highlights: [
-      "Offline-first data capture with a Rust core API, a provider-agnostic Python AI layer and a mobile client.",
+      "Planning phase (no production code yet): proposed polyglot stack with a Rust core API, a provider-agnostic Python AI layer, a Next.js web portal and an offline-first mobile client.",
       "Knowledge sovereignty is modelled explicitly: communities control consent, attribution and reuse.",
       "Architecture decisions and safety notes are published in the repository.",
     ],
-    stack: ["Rust", "Python", "TypeScript", "SQLite", "PostgreSQL"],
+    stack: ["Rust", "Python", "TypeScript", "Next.js", "SQLite", "PostgreSQL"],
     links: [
       { label: "Open live site", href: "https://konethegreat.github.io/reservoir/", kind: "live" },
       { label: "Source on GitHub", href: `${GH}/reservoir`, kind: "code" },
@@ -185,21 +185,20 @@ export const projects: Project[] = [
       "An agent-native invoicing core for South Africa: one Rust codebase exposed as a REST API, an MCP server and a Claude plugin. It is designed so that agents draft and explain invoice work while policy and people approve it, and the VAT rules are already tested code.",
     highlights: [
       "Correct money by construction: integer cents, deterministic rounding, 15% VAT and the South African tax-invoice thresholds (full above R5 000, abridged down to R50, none at or below) as tested code.",
-      "An MCP server over stdio with three tools (calculate_invoice, za_required_tax_invoice, check_status_transition), a Claude plugin manifest and a typed TypeScript SDK with an upload client.",
+      "A stdio MCP server with 13 tools (from calculation and status checks to document upload, narration, export and review), a Claude plugin manifest and a typed TypeScript SDK.",
       "A multi-tenant REST API on PostgreSQL: row-level security that fails closed, a restricted service role, hashed and scoped API keys, audited key management and a streamed document-upload endpoint.",
-      "A deterministic core ready for models: extraction validation, cited event derivation and template narration behind a number guard that rejects any figure the evidence does not contain.",
+      "Multi-page document ingestion (PDF, PNG and JPEG, including scanned PDFs), event grouping and narration checked against source numbers, a human review UI (#/review, #/demo, #/trust) and multi-format export (JSON, CSV, XLSX, PDF).",
     ],
-    stack: ["Rust", "axum", "PostgreSQL", "MCP (rmcp)", "TypeScript", "Claude plugin"],
+    stack: ["Rust", "axum", "PostgreSQL", "MCP (rmcp)", "TypeScript", "Python", "Claude plugin"],
     links: [
       { label: "Open live site", href: "https://145-241-100-85.sslip.io/", kind: "live" },
       { label: "Source on GitHub", href: `${GH}/clearcut`, kind: "code" },
     ],
     metrics: [
-      { label: "Rust test functions", value: "282" },
-      { label: "ADRs", value: "7" },
-      { label: "MCP tools", value: "3" },
+      { label: "ADRs", value: "24" },
+      { label: "MCP tools", value: "13" },
     ],
-    note: "Alpha, Apache-2.0. Not built yet: reading documents with models (OCR and LLM extraction), export, a dashboard, e-invoicing and payments. The test count is Rust test functions counted from the source, not a claim about CI. Not tax advice.",
+    note: "Alpha, Apache-2.0. Still open: gold-set accuracy scoring on real invoices, e-invoicing (UBL/Peppol), issuing/payments and deployment/contract hardening. Not tax advice.",
     tags: ["AI", "Agents", "MCP", "Rust", "Finance", "Open source"],
   },
   {
@@ -324,7 +323,7 @@ export const projects: Project[] = [
   {
     slug: "ui-vault",
     title: "UI Vault",
-    kicker: "React component library",
+    kicker: "Provenance-first UI and UX pattern index",
     period: "Ongoing",
     group: "web-civic",
     home: "konethegreat",
@@ -332,12 +331,12 @@ export const projects: Project[] = [
     access: "live",
     status: { label: "Live", tone: "live" },
     pitch:
-      "A reusable library of animated React components (Particles, SplashCursor, Vortex) for rapid, polished UI builds, with live demos, an API, a CLI and a read-only MCP server.",
+      "A public, provenance-first index of UI and UX patterns with attribution for every entry, eighteen running demos, a hosted API, a zero-dependency CLI and a read-only MCP server.",
     highlights: [
-      "The particles, splash cursor and vortex background on this site are ported from it, alongside four community components from 21st.dev: animated hero, hero shutter text, radial orbital timeline and stacking navbar.",
-      "A provenance-first index of UI and UX patterns with live demos, an API, a CLI and a read-only MCP server.",
+      "Organized into three tiers (sources, references and original MIT library), with every entry shipping a copy-paste prompt.md and visible licensing rules.",
+      "Eighteen live demos on the site and a catalog indexing shadcn/ui, Magic UI and React Bits, accessible via a Cloudflare Worker API, CLI and stateless MCP server.",
     ],
-    stack: ["React", "Vite", "Tailwind CSS", "shadcn/ui", "Framer Motion"],
+    stack: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Three.js", "Motion", "MCP"],
     links: [
       { label: "Open live site", href: "https://konethegreat.github.io/ui-vault/", kind: "live" },
       { label: "Source on GitHub", href: `${GH}/ui-vault`, kind: "code" },
