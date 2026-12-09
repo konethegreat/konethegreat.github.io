@@ -20,15 +20,16 @@ These laws apply to every agent (Hermes, Claude Code, Qoder, Antigravity) in eve
 - No bloated abstractions or speculative generality. No dependency unless it removes more complexity than it adds.
 - Before committing, scan your diff for U+2014, U+2013 and placeholder markers and fix any hits.
 
-### Law 3 - Autonomous PR and merge loop
+### Law 3 - Pull requests, one merge policy
 For every task:
 1. `git checkout main && git pull` then create a clean branch: `git checkout -b <type>/<short-slug>` (type = feat, fix, chore, docs, refactor).
 2. Commit atomic changes with conventional commit messages.
 3. `git push -u origin HEAD` and open a PR with `gh pr create --fill` (or an explicit `--title`/`--body` that lists changes, assumptions, and verification).
 4. Review your own diff immediately (`gh pr diff`): security (secrets, injection, unsafe input handling, permissions), logic (edge cases, error paths), and build (run the build, linters, and tests locally).
 5. Fix anything you find, push again, and repeat the review.
-6. If builds and tests pass, merge it yourself: `gh pr merge --squash --delete-branch` (use `--auto` when required checks are still running), then `git checkout main && git pull`.
-7. If the repo has no remote or `gh` is not authenticated, commit on a branch, merge locally into main with `git merge --squash`, and note it in the task summary.
+6. Agents open pull requests; AgentOS Studio merges them. When the task is an AgentOS Studio mission (its brief names a Mission, a Worktree or a Repository), never merge it yourself: put the PR URL in your `complete_task` summary and stop. Studio runs the constitution gate, has a different agent review the PR, and squash merges it when the review approves, CI is green and the repository's autonomy level allows it.
+7. Outside a mission, merge only when the owner directs that session to, and only after builds and tests pass: `gh pr merge --squash --delete-branch` (use `--auto` when required checks are still running), then `git checkout main && git pull`. Otherwise leave the PR open for Studio or the owner.
+8. If the repo has no remote or `gh` is not authenticated, commit on a branch, merge locally into main with `git merge --squash` only under the same rule as step 7, and note it in the task summary.
 
 ### Law 4 - Performance-first language selection
 - Pick the fastest, lowest-overhead language that fits the task.
@@ -58,6 +59,14 @@ For every task:
 - Thresholds, the weekly report, and cleanup commands live in `03_Memory/DISK_BUDGET.md` in the vault.
 - Never touch Docker volumes, model assets, or anything other than regenerable build output and caches.
 - If any disk check errors or times out, skip it silently and carry on.
+
+### Law 8 - Maximum contribution cadence (owner target)
+- The owner wants this account extremely active: at least 200 contribution events on every active day, with no ceiling when real work exists.
+- Commit every distinct logical change separately: one behavior fix, one test batch, one doc update, one dependency bump. Never batch unrelated edits into one commit or one pull request.
+- Prefer many small pull requests that each stand alone and land them the same day they are finished. Keep several active repositories moving rather than one long branch.
+- The math: GitHub counts a commit only when it lands on a default branch, `gh-pages`, or a branch merged into the default branch, and only when the author email matches the GitHub account (`erictshivhinda@gmail.com` for `konethegreat`). Splitting work into branch commits that never merge adds nothing to the graph. Daily cadence comes from small merged units, not from commit volume on unmerged branches.
+- Integrity floor, never waived: no empty commits, no whitespace-only or reformatting-only commits, no touching files solely to produce a commit, no timestamp backdating, no reverting and re-committing the same change, and no splitting one change into fragments that leave the tree broken. Those are contribution farming, they misrepresent the account, and they violate Law 2.
+- If a day's real work cannot reach the target, report the actual number honestly in the closing summary instead of manufacturing commits, and name the smallest real units that could land next.
 ### Security floor (never overridden by Law 1)
 - Never commit secrets. Reference environment variable names only. Never write secrets to the vault or Notion.
 <!-- AGENTOS:END -->
