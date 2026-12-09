@@ -128,19 +128,20 @@ export const projects: Project[] = [
     status: { label: "Live", tone: "live" },
     featured: true,
     pitch:
-      "Citizens report municipal issues, administrators triage them on a live heat map, and “Siyanda”, a Claude-powered assistant, answers citizen questions (rate-limited to 30 messages per hour).",
+      "Citizens report infrastructure faults and track their reports, supervisors assign crews and record progress, and municipal administrators manage reports and users, with optional Siyanda (Anthropic) AI chat.",
     highlights: [
-      "JWT, bcrypt and Google OAuth, Helmet and rate limiting, and role-based access (citizen, admin, super-admin) with activity logs.",
-      "A Leaflet heat map plus Open-Meteo and Nager.Date widgets; deployed on Vercel, Render and Neon.",
+      "JWT authentication, bcrypt passwords, optional Google sign-in, Helmet headers, rate limits and four roles (citizen, worker supervisor, municipal admin, super-admin) with an activity-log API.",
+      "Leaflet and OpenStreetMap views, keyless Open-Meteo weather and air quality, Nager.Date holidays, Nominatim geocoding, signed outbound webhooks, scheduled SLA checks and duplicate/crew-assignment scoring.",
+      "Deployed on Vercel, Render and Neon, with a Docker-backed verification script that seeds fictional users and checks 49 HTTP steps across the report lifecycle.",
     ],
-    stack: ["React 19", "Node.js", "Express", "PostgreSQL", "Prisma", "Claude"],
+    stack: ["TypeScript", "React 19", "Node.js", "Express", "PostgreSQL", "Prisma", "Leaflet", "Anthropic"],
     links: [
       { label: "Open live site", href: "https://munisolve-za.vercel.app", kind: "live" },
       { label: "Source on GitHub", href: `${GH}/munisolve-za`, kind: "code" },
     ],
     metrics: [
-      { label: "user roles", value: "3" },
-      { label: "assistant messages per hour (limit)", value: "30" },
+      { label: "user roles", value: "4" },
+      { label: "verified HTTP steps", value: "49" },
     ],
     tags: ["Civic", "AI", "Web", "Maps"],
   },
@@ -353,11 +354,11 @@ export const projects: Project[] = [
     access: "code",
     status: { label: "Public source", tone: "code" },
     pitch:
-      "Monitors CPU, memory and disk with threshold alerts to Slack and email, structured logging and Docker packaging.",
+      "Samples CPU, memory and disk usage against configured thresholds, sends Slack or SMTP alerts, logs readings to file with redacted delivery errors, and includes Docker support.",
     highlights: [
       "Configurable checks with Slack and SMTP alerts; one check per invocation, with tests on Windows and Linux.",
     ],
-    stack: ["Python", "Docker"],
+    stack: ["Python", "psutil", "Docker"],
     links: [{ label: "Source on GitHub", href: `${GH}/server-health-monitor`, kind: "code" }],
     tags: ["DevOps", "Python", "Monitoring"],
   },
